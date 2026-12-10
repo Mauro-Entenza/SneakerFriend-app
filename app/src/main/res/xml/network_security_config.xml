@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    La API local se sirve por HTTP (sin HTTPS). Android lo bloquea por defecto,
+    así que se permite solo para las direcciones de desarrollo.
+    Si pruebas en un móvil real, añade aquí la IP de tu ordenador.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

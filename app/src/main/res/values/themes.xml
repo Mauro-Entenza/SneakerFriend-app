@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tema «Pista». Hereda de DayNight: los colores cambian solos entre claro y oscuro
+    porque se leen de values/colors.xml o values-night/colors.xml.
+-->
+<resources>
+    <style name="Theme.SneakerFriend" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Color de acción: naranja con texto azul noche -->
+        <item name="colorPrimary">@color/naranja</item>
+        <item name="colorOnPrimary">@color/tinta</item>
+        <item name="colorPrimaryContainer">@color/naranja_suave</item>
+        <item name="colorOnPrimaryContainer">@color/naranja_suave_texto</item>
+        <item name="colorSecondary">@color/pie_l_fondo</item>
+        <item name="colorOnSecondary">@color/pie_l_texto</item>
+        <!-- Opción elegida en selectores y filtros: naranja suave -->
+        <item name="colorSecondaryContainer">@color/naranja_suave</item>
+        <item name="colorOnSecondaryContainer">@color/naranja_suave_texto</item>
+
+        <!-- Superficies y texto -->
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorSurfaceVariant">@color/superficie_alta</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorOutline">@color/borde</item>
+        <item name="colorOutlineVariant">@color/borde</item>
+        <item name="colorError">@color/contador</item>
+        <item name="android:textColorPrimary">@color/texto</item>
+        <item name="android:textColorSecondary">@color/texto_secundario</item>
+
+        <!-- Barra de estado del color del fondo -->
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">@bool/barra_estado_clara</item>
+        <item name="android:navigationBarColor">@color/superficie</item>
+
+        <!-- Tipografía: Inter para el texto, Space Grotesk para títulos y botones -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+        <item name="textAppearanceHeadlineMedium">@style/Texto.Titular.Grande</item>
+        <item name="textAppearanceHeadlineSmall">@style/Texto.Titular</item>
+        <item name="textAppearanceTitleLarge">@style/Texto.Titulo.Grande</item>
+        <item name="textAppearanceTitleMedium">@style/Texto.Titulo</item>
+        <item name="textAppearanceLabelLarge">@style/Texto.Boton</item>
+
+        <!-- Componentes -->
+        <item name="materialButtonStyle">@style/Boton</item>
+        <item name="materialButtonOutlinedStyle">@style/Boton.Borde</item>
+        <item name="materialCardViewStyle">@style/Tarjeta</item>
+        <item name="textInputStyle">@style/Campo</item>
+        <item name="bottomNavigationStyle">@style/BarraInferior</item>
+        <item name="toolbarStyle">@style/BarraSuperior</item>
+    </style>
+
+    <!-- ===== Tipografía ===== -->
+
+    <style name="Texto.Titular.Grande" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/space_grotesk</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="Texto.Titular" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/space_grotesk</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Titulo.Grande" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/space_grotesk</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Titulo" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/space_grotesk</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Boton" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/space_grotesk</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- ===== Componentes ===== -->
+
+    <!-- Botón principal: píldora naranja -->
+    <style name="Boton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Botón secundario: píldora con borde -->
+    <style name="Boton.Borde" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">54dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="strokeColor">@color/borde</item>
+    </style>
+
+    <!-- Tarjetas: blancas (o azul noche) con borde fino y esquinas de 20 dp -->
+    <style name="Tarjeta" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardBackgroundColor">@color/superficie</item>
+        <item name="strokeColor">@color/borde</item>
+    </style>
+
+    <!-- Campos de texto con esquinas de 14 dp -->
+    <style name="Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxBackgroundColor">@color/superficie</item>
+        <item name="boxStrokeColor">@color/texto</item>
+        <item name="hintTextColor">@color/texto</item>
+    </style>
+
+    <style name="BarraInferior" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/superficie</item>
+        <item name="itemActiveIndicatorStyle">@style/BarraInferior.Indicador</item>
+        <item name="itemIconTint">@color/barra_inferior_icono</item>
+        <item name="itemTextColor">@color/barra_inferior_icono</item>
+    </style>
+
+    <style name="BarraInferior.Indicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/naranja_suave</item>
+    </style>
+
+    <style name="BarraSuperior" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/fondo</item>
+        <item name="titleTextAppearance">@style/Texto.Titulo.Grande</item>
+        <item name="titleTextColor">@color/texto</item>
+        <item name="navigationIconTint">@color/texto</item>
+    </style>
+
+    <!-- Forma de píldora (botón flotante) -->
+    <style name="FormaPildora">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Forma circular (fotos de perfil) -->
+    <style name="FormaCirculo">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- ===== Estilos de texto propios ===== -->
+
+    <!-- Texto de error bajo los formularios -->
+    <style name="TextoError">
+        <item name="android:textColor">@color/error</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Etiqueta pequeña sobre un dato (por ejemplo "Talla") -->
+    <style name="EtiquetaDato">
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:layout_marginTop">12dp</item>
+    </style>
+
+    <!-- Valor de un dato -->
+    <style name="ValorDato">
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Etiqueta de estado (Activa, Emparejada…): el color se pone desde el código -->
+    <style name="Etiqueta">
+        <item name="android:background">@drawable/fondo_etiqueta</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Insignia redonda con la letra del pie (L / R) -->
+    <style name="InsigniaPie">
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/space_grotesk</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="InsigniaPie.Izquierdo">
+        <item name="android:background">@drawable/fondo_pie_l</item>
+        <item name="android:textColor">@color/pie_l_texto</item>
+    </style>
+
+    <style name="InsigniaPie.Derecho">
+        <item name="android:background">@drawable/fondo_pie_r</item>
+        <item name="android:textColor">@color/tinta</item>
+    </style>
+</resources>

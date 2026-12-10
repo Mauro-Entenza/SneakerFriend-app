@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Mapa de navegación de la app.
+    El destino inicial se decide en MainActivity: login si no hay sesión, inicio si la hay.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Si la sesión caduca o se cierra, se vuelve al login vaciando todo el historial -->
+    <action
+        android:id="@+id/action_global_login"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
+    <!-- Desde cualquier pantalla se puede abrir el detalle de una publicación -->
+    <action
+        android:id="@+id/action_global_detalle"
+        app:destination="@id/detallePublicacionFragment" />
+
+    <!-- Desde cualquier pantalla se puede abrir un chat (por ejemplo, al tocar una notificación) -->
+    <action
+        android:id="@+id/action_global_chat"
+        app:destination="@id/chatFragment" />
+
+    <!-- Desde cualquier pantalla se puede abrir el detalle de un acuerdo -->
+    <action
+        android:id="@+id/action_global_detalle_acuerdo"
+        app:destination="@id/detalleAcuerdoFragment" />
+
+    <!-- ===== Autenticación ===== -->
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.sneakerfriend.app.ui.auth.LoginFragment"
+        android:label="@string/titulo_login">
+        <action
+            android:id="@+id/action_login_to_registro"
+            app:destination="@id/registroFragment" />
+        <action
+            android:id="@+id/action_login_to_inicio"
+            app:destination="@id/inicioFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_login_to_configurar"
+            app:destination="@id/configurarPerfilFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true">
+            <argument
+                android:name="primeraVez"
+                android:defaultValue="true"
+                app:argType="boolean" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/registroFragment"
+        android:name="com.sneakerfriend.app.ui.auth.RegistroFragment"
+        android:label="@string/titulo_registro">
+        <action
+            android:id="@+id/action_registro_to_configurar"
+            app:destination="@id/configurarPerfilFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true">
+            <argument
+                android:name="primeraVez"
+                android:defaultValue="true"
+                app:argType="boolean" />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/configurarPerfilFragment"
+        android:name="com.sneakerfriend.app.ui.perfil.ConfigurarPerfilFragment"
+        android:label="@string/titulo_configurar_perfil">
+        <argument
+            android:name="primeraVez"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_configurar_to_inicio"
+            app:destination="@id/inicioFragment"
+            app:popUpTo="@id/configurarPerfilFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <!-- ===== Pantallas principales (barra inferior) ===== -->
+
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="com.sneakerfriend.app.ui.publicaciones.MisPublicacionesFragment"
+        android:label="@string/titulo_inicio">
+        <action
+            android:id="@+id/action_inicio_to_editar"
+            app:destination="@id/editarPublicacionFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/buscarFragment"
+        android:name="com.sneakerfriend.app.ui.buscar.BuscarFragment"
+        android:label="@string/titulo_buscar" />
+
+    <fragment
+        android:id="@+id/acuerdosFragment"
+        android:name="com.sneakerfriend.app.ui.acuerdos.AcuerdosFragment"
+        android:label="@string/titulo_acuerdos" />
+
+    <fragment
+        android:id="@+id/chatsFragment"
+        android:name="com.sneakerfriend.app.ui.chat.ChatsFragment"
+        android:label="@string/titulo_chats" />
+
+    <fragment
+        android:id="@+id/miPerfilFragment"
+        android:name="com.sneakerfriend.app.ui.perfil.MiPerfilFragment"
+        android:label="@string/titulo_mi_perfil">
+        <action
+            android:id="@+id/action_miPerfil_to_configurar"
+            app:destination="@id/configurarPerfilFragment">
+            <argument
+                android:name="primeraVez"
+                android:defaultValue="false"
+                app:argType="boolean" />
+        </action>
+    </fragment>
+
+    <!-- ===== Publicaciones ===== -->
+
+    <!-- Crear (publicacionId = -1) o editar una publicación -->
+    <fragment
+        android:id="@+id/editarPublicacionFragment"
+        android:name="com.sneakerfriend.app.ui.publicaciones.EditarPublicacionFragment"
+        android:label="@string/titulo_nueva_publicacion">
+        <argument
+            android:name="publicacionId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+        <!-- Tras crear, se abre el detalle (con sus coincidencias) sin dejar el formulario detrás -->
+        <action
+            android:id="@+id/action_editar_to_detalle"
+            app:destination="@id/detallePublicacionFragment"
+            app:popUpTo="@id/editarPublicacionFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detallePublicacionFragment"
+        android:name="com.sneakerfriend.app.ui.publicaciones.DetallePublicacionFragment"
+        android:label="@string/titulo_detalle_publicacion">
+        <argument
+            android:name="publicacionId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_detalle_to_editar"
+            app:destination="@id/editarPublicacionFragment" />
+    </fragment>
+
+    <!-- ===== Acuerdos y chat ===== -->
+
+    <fragment
+        android:id="@+id/detalleAcuerdoFragment"
+        android:name="com.sneakerfriend.app.ui.acuerdos.DetalleAcuerdoFragment"
+        android:label="@string/titulo_detalle_acuerdo">
+        <argument
+            android:name="acuerdoId"
+            app:argType="long" />
+        <action
+            android:id="@+id/action_detalleAcuerdo_to_chat"
+            app:destination="@id/chatFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chatFragment"
+        android:name="com.sneakerfriend.app.ui.chat.ChatFragment"
+        android:label="@string/titulo_chat">
+        <argument
+            android:name="acuerdoId"
+            app:argType="long" />
+    </fragment>
+
+</navigation>

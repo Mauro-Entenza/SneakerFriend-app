@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta «Pista» para el tema oscuro: mismos nombres que values/colors.xml -->
+<resources>
+    <color name="naranja">#FF7A3D</color>
+    <color name="naranja_suave">#3D2416</color>
+    <color name="naranja_suave_texto">#FFB38F</color>
+
+    <color name="fondo">#0B1220</color>
+    <color name="superficie">#151F2E</color>
+    <color name="superficie_alta">#1D2A3C</color>
+    <color name="borde">#243247</color>
+
+    <color name="texto">#EEF2F7</color>
+    <color name="texto_secundario">#A3B1C4</color>
+    <color name="error">#FF8A80</color>
+
+    <color name="hero">#1D2A3C</color>
+    <color name="hero_texto">#EEF2F7</color>
+    <color name="hero_secundario">#A3B1C4</color>
+    <color name="hero_casilla">#26364D</color>
+
+    <color name="pie_l_fondo">#E8EEF6</color>
+    <color name="pie_l_texto">#0B1220</color>
+    <color name="avatar_fondo">#2B3D58</color>
+    <color name="avatar_texto">#C9D7EA</color>
+
+    <color name="burbuja_propia">#2B4A7A</color>
+    <color name="burbuja_propia_texto">#FFFFFF</color>
+    <color name="burbuja_propia_hora">#D3DEEE</color>
+
+    <color name="chip_verde_fondo">#17351F</color>
+    <color name="chip_verde_texto">#8EE0A0</color>
+    <color name="chip_azul_fondo">#1E2B55</color>
+    <color name="chip_azul_texto">#AFC2FF</color>
+    <color name="chip_amarillo_fondo">#3A3014</color>
+    <color name="chip_amarillo_texto">#F5D27A</color>
+    <color name="chip_gris_fondo">#26313F</color>
+    <color name="chip_gris_texto">#C3CEDC</color>
+
+    <color name="contador">#E5532D</color>
+</resources>

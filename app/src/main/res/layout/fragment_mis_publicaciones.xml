@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refrescar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="96dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Saludo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="24dp"
+                    android:paddingEnd="20dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/hola"
+                            android:textColor="@color/texto_secundario"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/texto_nombre"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                            android:textColor="@color/texto"
+                            tools:text="Mauro" />
+                    </LinearLayout>
+
+                    <!-- Inicial (o foto) con la insignia de su pie -->
+                    <FrameLayout
+                        android:id="@+id/boton_perfil"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/titulo_mi_perfil">
+
+                        <TextView
+                            android:id="@+id/avatar"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/fondo_avatar"
+                            android:fontFamily="@font/space_grotesk"
+                            android:gravity="center"
+                            android:textColor="@color/avatar_texto"
+                            android:textSize="20sp"
+                            android:textStyle="bold"
+                            tools:text="M" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/foto"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            app:shapeAppearanceOverlay="@style/FormaCirculo" />
+
+                        <TextView
+                            android:id="@+id/insignia_pie"
+                            style="@style/InsigniaPie.Izquierdo"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="bottom|end"
+                            android:textSize="10sp"
+                            android:visibility="gone"
+                            tools:text="L"
+                            tools:visibility="visible" />
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- Mi pie y mi talla -->
+                <LinearLayout
+                    android:id="@+id/fila_mi_pie"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/chip_pie"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/superficie"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="@color/texto"
+                        android:textSize="13sp"
+                        tools:text="Necesito el izquierdo" />
+
+                    <TextView
+                        android:id="@+id/chip_talla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/superficie"
+                        android:gravity="center"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="@color/texto"
+                        android:textSize="13sp"
+                        tools:text="Talla 42,5" />
+                </LinearLayout>
+
+                <!-- Aviso: alguien necesita el pie contrario de una de mis publicaciones -->
+                <LinearLayout
+                    android:id="@+id/aviso_pareja"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/hero"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <FrameLayout
+                        android:layout_width="62dp"
+                        android:layout_height="36dp"
+                        android:importantForAccessibility="noHideDescendants">
+
+                        <TextView
+                            style="@style/InsigniaPie"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/fondo_avatar"
+                            android:backgroundTint="@color/blanco"
+                            android:text="L"
+                            android:textColor="@color/tinta"
+                            tools:ignore="HardcodedText" />
+
+                        <TextView
+                            style="@style/InsigniaPie.Derecho"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="end"
+                            android:text="R"
+                            tools:ignore="HardcodedText" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk"
+                            android:text="@string/aviso_pareja_titulo"
+                            android:textColor="@color/hero_texto"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/texto_aviso"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/hero_secundario"
+                            android:textSize="13sp"
+                            tools:text="Lucía necesita el derecho de tus Samba OG" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:rotation="180"
+                        android:src="@drawable/ic_atras"
+                        app:tint="@color/naranja"
+                        tools:ignore="ContentDescription" />
+                </LinearLayout>
+
+                <!-- Título de la lista -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="bottom"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="22dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/titulo_inicio"
+                        android:textAppearance="?attr/textAppearanceTitleLarge"
+                        android:textColor="@color/texto" />
+
+                    <TextView
+                        android:id="@+id/texto_contador"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/texto_secundario"
+                        android:textSize="13sp"
+                        tools:text="2" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/lista"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingTop="6dp"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                <TextView
+                    android:id="@+id/texto_vacio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="32dp"
+                    android:text="@string/sin_publicaciones"
+                    android:textColor="@color/texto_secundario"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/texto_error"
+                    style="@style/TextoError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="32dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/boton_nueva"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:fontFamily="@font/space_grotesk"
+        android:text="@string/boton_nueva_publicacion"
+        android:textColor="@color/tinta"
+        android:textStyle="bold"
+        app:backgroundTint="@color/naranja"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/tinta"
+        app:shapeAppearanceOverlay="@style/FormaPildora" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

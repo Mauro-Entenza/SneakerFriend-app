@@ -1,0 +1,152 @@
+<resources>
+    <string name="app_name">SneakerFriend</string>
+    <string name="lema">Comparte el par.\nPaga solo tu zapato.</string>
+    <string name="lema_explicacion">Encuentra a quien necesita el pie contrario de tu modelo y talla.</string>
+    <string name="login_tu">TÚ</string>
+    <string name="login_alguien">ALGUIEN</string>
+    <string name="aviso_privacidad_corto">Solo guardamos qué pie necesitas, nunca el motivo.</string>
+
+    <!-- Títulos de pantalla -->
+    <string name="titulo_login">Iniciar sesión</string>
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="titulo_configurar_perfil">Tu perfil</string>
+    <string name="titulo_inicio">Mis publicaciones</string>
+    <string name="titulo_buscar">Buscar</string>
+    <string name="titulo_acuerdos">Acuerdos</string>
+    <string name="titulo_mi_perfil">Perfil</string>
+    <string name="titulo_nueva_publicacion">Nueva publicación</string>
+    <string name="titulo_editar_publicacion">Editar publicación</string>
+    <string name="titulo_detalle_publicacion">Publicación</string>
+    <string name="menu_inicio">Inicio</string>
+
+    <!-- Campos -->
+    <string name="campo_nombre">Nombre</string>
+    <string name="campo_email">Email</string>
+    <string name="campo_password">Contraseña</string>
+    <string name="campo_repetir_password">Repite la contraseña</string>
+    <string name="campo_talla">Talla (EU)</string>
+    <string name="campo_ciudad">Ciudad (opcional)</string>
+    <string name="campo_pie">¿Qué zapato necesitas?</string>
+    <string name="campo_modelo">Modelo</string>
+    <string name="campo_marca">Marca</string>
+    <string name="campo_descripcion">Descripción (opcional)</string>
+    <string name="pie_izquierdo">Izquierdo</string>
+    <string name="pie_derecho">Derecho</string>
+    <string name="pie_cualquiera">Cualquiera</string>
+    <string name="acepto_privacidad">Acepto la política de privacidad. SneakerFriend solo guarda qué pie necesitas, nunca el motivo.</string>
+
+    <!-- Botones -->
+    <string name="boton_entrar">Entrar</string>
+    <string name="boton_crear_cuenta">Crear cuenta</string>
+    <string name="boton_guardar">Guardar</string>
+    <string name="boton_publicar">Publicar</string>
+    <string name="boton_editar_perfil">Editar perfil</string>
+    <string name="tema">Tema</string>
+    <string name="foto_perfil">Foto de perfil</string>
+    <string name="cambiar_foto">Cambiar foto</string>
+    <string name="elegir_foto">Elegir foto</string>
+    <string name="quitar_foto">Quitar foto</string>
+    <string name="foto_actualizada">Foto actualizada</string>
+    <string name="foto_quitada">Foto quitada</string>
+    <string name="tema_automatico">Automático</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="tema_explicacion">Automático sigue el modo del móvil.</string>
+    <string name="boton_cerrar_sesion">Cerrar sesión</string>
+    <string name="boton_editar">Editar</string>
+    <string name="boton_cerrar_publicacion">Cerrar publicación</string>
+    <string name="boton_buscar">Buscar</string>
+    <string name="boton_nueva_publicacion">Nueva publicación</string>
+    <string name="boton_anadir_modelo">¿No está tu modelo? Añádelo</string>
+    <string name="boton_anadir">Añadir</string>
+    <string name="enlace_registro">¿No tienes cuenta? Regístrate</string>
+
+    <!-- Textos -->
+    <string name="explicacion_perfil">Con estos datos buscaremos a personas que necesitan el zapato contrario de tu talla.</string>
+    <string name="confirmar_cerrar_sesion">¿Seguro que quieres cerrar sesión?</string>
+    <string name="confirmar_cerrar_publicacion">La publicación dejará de aparecer en búsquedas y coincidencias, y se cancelarán las propuestas pendientes. ¿Quieres cerrarla?</string>
+    <string name="boton_eliminar_cuenta">Eliminar mi cuenta</string>
+    <string name="boton_eliminar">Eliminar</string>
+    <string name="titulo_eliminar_cuenta">¿Eliminar tu cuenta?</string>
+    <string name="explicacion_eliminar_cuenta">Se cancelarán tus propuestas y acuerdos en curso, se cerrarán tus publicaciones y se borrarán tus datos y tu foto. En los chats de otras personas aparecerás como «Usuario eliminado».\n\nNo se puede deshacer. Escribe tu contraseña para confirmar.</string>
+    <string name="cuenta_eliminada">Tu cuenta se ha eliminado</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="sesion_expirada">Tu sesión ha caducado. Vuelve a iniciar sesión.</string>
+    <string name="perfil_guardado">Perfil guardado</string>
+    <string name="publicacion_creada">Publicación creada</string>
+    <string name="publicacion_guardada">Cambios guardados</string>
+    <string name="publicacion_cerrada">Publicación cerrada</string>
+    <string name="sin_dato">—</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="saludo">Hola, %1$s</string>
+    <string name="tuya">Tuya</string>
+    <string name="hola">Hola,</string>
+    <string name="talla">Talla</string>
+    <string name="necesitas">Necesitas</string>
+    <string name="necesita">Necesita</string>
+    <string name="pie_valor">Pie %1$s</string>
+    <string name="talla_eu">%1$s EU</string>
+    <string name="boton_cerrar">Cerrar</string>
+    <string name="aviso_pareja_titulo">¡Tienes pareja de par!</string>
+    <string name="aviso_pareja_texto">%1$s necesita el %2$s de tus %3$s</string>
+    <string name="necesito_pie">Necesito el %1$s</string>
+    <plurals name="n_coincidencias">
+        <item quantity="one">%d coincidencia</item>
+        <item quantity="other">%d coincidencias</item>
+    </plurals>
+
+    <!-- Mis publicaciones -->
+    <string name="sin_publicaciones">Todavía no has publicado nada.\n\nPulsa «Nueva publicación» e indica el modelo y la talla del zapato que necesitas.</string>
+
+    <!-- Detalle -->
+    <string name="titulo_coincidencias">Coincidencias</string>
+    <string name="explicacion_coincidencias">Personas que necesitan el pie contrario del mismo modelo y talla.</string>
+    <string name="explicacion_coincidencias_pie">Personas que necesitan el pie %1$s de este modelo y talla.</string>
+    <string name="sin_coincidencias">Aún no hay nadie que encaje con esta publicación. Te aparecerá aquí en cuanto alguien la publique.</string>
+    <string name="coincidencias_no_activa">Las coincidencias solo se buscan mientras la publicación está activa.</string>
+    <string name="publicado_por">Publicado por</string>
+    <string name="publicada_el">Publicada el %1$s</string>
+
+    <!-- Búsqueda -->
+    <string name="explicacion_busqueda">Por defecto buscamos el pie contrario al tuyo en tu talla.</string>
+    <string name="sin_resultados">No hay publicaciones con esos filtros.</string>
+
+    <!-- Nuevo modelo -->
+    <string name="titulo_nuevo_modelo">Añadir modelo</string>
+    <string name="modelo_anadido">Modelo añadido</string>
+
+    <!-- Acuerdos -->
+    <string name="titulo_detalle_acuerdo">Acuerdo</string>
+    <string name="titulo_chat">Chat</string>
+    <string name="sin_acuerdos">Aún no tienes acuerdos.\n\nAbre una de tus publicaciones, toca una coincidencia y propón compartir el par.</string>
+    <string name="compartes_con">Compartes el par con</string>
+    <string name="te_quedas_pie">Te quedas el pie %1$s</string>
+    <string name="talla_valor">Talla %1$s</string>
+    <string name="boton_chat">Chat</string>
+    <string name="boton_chat_sin_leer">Chat (%1$d sin leer)</string>
+    <string name="boton_historial">Ver historial</string>
+    <string name="boton_proponer">Proponer compartir el par</string>
+    <string name="boton_ver_acuerdo">Ver acuerdo</string>
+    <string name="explicacion_proponer">Usarás tu publicación del pie %1$s para este modelo y talla.</string>
+    <string name="sin_publicacion_compatible">Para proponer un acuerdo, publica primero que necesitas el pie %1$s de este modelo en talla %2$s.</string>
+    <string name="acuerdo_relacionado">Ya tienes un acuerdo en curso con esta publicación.</string>
+    <string name="acuerdo_propuesto">Propuesta enviada</string>
+    <string name="confirmar_accion">¿Seguro? Esta acción no se puede deshacer.</string>
+    <string name="si">Sí</string>
+    <string name="sin_historial">Sin cambios todavía.</string>
+
+    <!-- Chat -->
+    <string name="siguiente_paso">Siguiente paso</string>
+    <string name="titulo_chats">Chats</string>
+    <string name="sin_chats">Aún no tienes conversaciones.\n\nCada acuerdo tiene su chat: aparecerá aquí en cuanto propongas uno o te propongan compartir un par.</string>
+    <string name="tu_prefijo">Tú: %1$s</string>
+    <string name="sin_mensajes_aun">Sin mensajes todavía</string>
+    <string name="canal_mensajes">Mensajes</string>
+    <string name="canal_mensajes_descripcion">Avisos de mensajes nuevos en tus chats</string>
+    <string name="sesion_cerrada">Sesión cerrada</string>
+    <string name="chat_con">Chat con %1$s</string>
+    <string name="chat_vacio">Todavía no hay mensajes.\n\nSaluda y poneos de acuerdo en quién compra el par.</string>
+    <string name="chat_solo_lectura">El acuerdo ha terminado: el chat es de solo lectura.</string>
+    <string name="escribe_mensaje">Escribe un mensaje</string>
+    <string name="enviar">Enviar</string>
+</resources>

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/refrescar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/texto_error"
+                style="@style/TextoError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:visibility="gone" />
+
+            <!-- Tarjeta destacada con los datos de la publicación -->
+            <LinearLayout
+                android:id="@+id/tarjeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/fondo_redondeado"
+                android:backgroundTint="@color/hero"
+                android:orientation="vertical"
+                android:padding="22dp"
+                android:visibility="invisible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/texto_marca"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.08"
+                            android:textAllCaps="true"
+                            android:textColor="@color/hero_secundario"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            tools:text="Adidas" />
+
+                        <TextView
+                            android:id="@+id/texto_modelo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                            android:textColor="@color/hero_texto"
+                            tools:text="Samba OG" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/etiqueta_estado"
+                        style="@style/Etiqueta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="Activa" />
+                </LinearLayout>
+
+                <!-- Dos casillas: pie y talla -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/hero_casilla"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:id="@+id/etiqueta_casilla_pie"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/hero_secundario"
+                            android:textSize="12sp"
+                            tools:text="Necesitas" />
+
+                        <TextView
+                            android:id="@+id/texto_pie_valor"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk"
+                            android:textColor="@color/hero_texto"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="Pie izquierdo" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/hero_casilla"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/talla"
+                            android:textColor="@color/hero_secundario"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/texto_talla_valor"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk"
+                            android:textColor="@color/hero_texto"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="42,5 EU" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/texto_descripcion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:lineSpacingMultiplier="1.15"
+                    android:textColor="@color/hero_texto"
+                    android:textSize="14sp"
+                    tools:text="Busco el izquierdo en blanco y verde." />
+
+                <TextView
+                    android:id="@+id/texto_fecha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="@color/hero_secundario"
+                    android:textSize="13sp"
+                    tools:text="Publicada el 25/11/2026" />
+
+                <!-- Solo si la publicación es de otra persona -->
+                <LinearLayout
+                    android:id="@+id/bloque_autor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp">
+
+                        <TextView
+                            android:id="@+id/avatar_autor"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/fondo_avatar"
+                            android:fontFamily="@font/space_grotesk"
+                            android:gravity="center"
+                            android:textColor="@color/avatar_texto"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="L" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/foto_autor"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:contentDescription="@string/foto_perfil"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            app:shapeAppearanceOverlay="@style/FormaCirculo" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/publicado_por"
+                            android:textColor="@color/hero_secundario"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/texto_autor"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/space_grotesk"
+                            android:textColor="@color/hero_texto"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            tools:text="Lucía · Zaragoza" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Solo si la publicación es mía y está activa -->
+                <LinearLayout
+                    android:id="@+id/bloque_acciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_editar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:minHeight="46dp"
+                        android:text="@string/boton_editar"
+                        android:textColor="@color/tinta"
+                        app:backgroundTint="@color/blanco" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/boton_cerrar"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="46dp"
+                        android:text="@string/boton_cerrar"
+                        android:textColor="@color/hero_texto"
+                        app:strokeColor="@color/hero_secundario" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Acuerdo: proponerlo (publicación de otra persona) o ver el que ya existe -->
+            <LinearLayout
+                android:id="@+id/bloque_acuerdo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/texto_acuerdo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_secundario" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_proponer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/boton_proponer"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_acuerdos"
+                    app:iconGravity="textStart" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/boton_ver_acuerdo"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/boton_ver_acuerdo"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_acuerdos"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/texto" />
+            </LinearLayout>
+
+            <!-- Coincidencias (solo en publicaciones propias) -->
+            <LinearLayout
+                android:id="@+id/bloque_coincidencias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:text="@string/titulo_coincidencias"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="@color/texto" />
+
+                <TextView
+                    android:id="@+id/texto_explicacion_coincidencias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/explicacion_coincidencias"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="13sp" />
+
+                <ProgressBar
+                    android:id="@+id/progreso_coincidencias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/texto_sin_coincidencias"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/texto_secundario"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/lista_coincidencias"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

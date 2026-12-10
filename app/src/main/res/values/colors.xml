@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Paleta «Pista» (tema claro). Los nombres describen la FUNCIÓN del color, no el color:
+    values-night/colors.xml redefine los mismos nombres para el tema oscuro.
+-->
+<resources>
+    <!-- Marca -->
+    <color name="tinta">#0F1B2D</color>              <!-- azul noche: texto sobre naranja, siempre igual -->
+    <color name="naranja">#FF6B2C</color>            <!-- color de acción -->
+    <color name="naranja_suave">#FFE7DC</color>      <!-- fondos suaves de acento -->
+    <color name="naranja_suave_texto">#8A3006</color>
+
+    <!-- Superficies -->
+    <color name="fondo">#F4F5F7</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_alta">#EEF1F6</color>
+    <color name="borde">#E6E9EF</color>
+
+    <!-- Texto -->
+    <color name="texto">#0F1B2D</color>
+    <color name="texto_secundario">#5F6B7A</color>
+    <color name="error">#B3261E</color>
+
+    <!-- Bloque destacado (cabecera del login, tarjeta del detalle, avisos) -->
+    <color name="hero">#0F1B2D</color>
+    <color name="hero_texto">#FFFFFF</color>
+    <color name="hero_secundario">#C9D3E0</color>
+    <color name="hero_casilla">#1D2C42</color>
+
+    <!-- Insignias de pie: L (izquierdo) y R (derecho, siempre naranja) -->
+    <color name="pie_l_fondo">#0F1B2D</color>
+    <color name="pie_l_texto">#FFFFFF</color>
+    <color name="avatar_fondo">#C9D7EA</color>
+    <color name="avatar_texto">#33465F</color>
+
+    <!-- Chat -->
+    <color name="burbuja_propia">#0F1B2D</color>
+    <color name="burbuja_propia_texto">#FFFFFF</color>
+    <color name="burbuja_propia_hora">#C9D3E0</color>
+
+    <!-- Etiquetas de estado: fondo suave + texto oscuro -->
+    <color name="chip_verde_fondo">#E3F4E6</color>
+    <color name="chip_verde_texto">#1B5E20</color>
+    <color name="chip_azul_fondo">#E1E9FF</color>
+    <color name="chip_azul_texto">#1F3FA8</color>
+    <color name="chip_amarillo_fondo">#FFF1C2</color>
+    <color name="chip_amarillo_texto">#6B4A00</color>
+    <color name="chip_gris_fondo">#E9ECF1</color>
+    <color name="chip_gris_texto">#475263</color>
+
+    <!-- Gris fijo para texto sobre fondos blancos que no cambian con el tema -->
+    <color name="texto_secundario_fijo">#5F6B7A</color>
+
+    <color name="contador">#D93A16</color>
+    <color name="blanco">#FFFFFF</color>
+</resources>

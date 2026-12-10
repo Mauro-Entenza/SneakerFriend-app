@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Fuentes descargadas (las necesarias ya están en app/src/main/res/font)
+/fuentes/
+
+# Caché de Kotlin 2.0
+.kotlin/

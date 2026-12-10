@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Los ids coinciden con los destinos del nav_graph para que la barra navegue sola -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/inicioFragment"
+        android:icon="@drawable/ic_inicio"
+        android:title="@string/menu_inicio" />
+    <item
+        android:id="@+id/buscarFragment"
+        android:icon="@drawable/ic_buscar"
+        android:title="@string/titulo_buscar" />
+    <item
+        android:id="@+id/acuerdosFragment"
+        android:icon="@drawable/ic_acuerdos"
+        android:title="@string/titulo_acuerdos" />
+    <item
+        android:id="@+id/chatsFragment"
+        android:icon="@drawable/ic_chat"
+        android:title="@string/titulo_chats" />
+    <item
+        android:id="@+id/miPerfilFragment"
+        android:icon="@drawable/ic_perfil"
+        android:title="@string/titulo_mi_perfil" />
+</menu>
